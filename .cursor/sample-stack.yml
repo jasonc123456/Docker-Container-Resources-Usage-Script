@@ -1,0 +1,24 @@
+# Throwaway containers for exercising the dashboard: two labelled Compose stacks
+# plus limits, a volume, and a bind mount so every column has data to show.
+#
+#   docker compose -p monitor-demo -f .cursor/sample-stack.yml up -d
+#   ./docker_monitor.sh --once
+#   docker compose -p monitor-demo -f .cursor/sample-stack.yml down -v
+services:
+  busy:
+    image: alpine:3.20
+    command: sh -c "while :; do :; done"
+    cpus: 0.5
+    mem_limit: 128m
+    volumes:
+      - demo-data:/data
+
+  idle:
+    image: alpine:3.20
+    command: sleep infinity
+    mem_limit: 64m
+    volumes:
+      - ./:/repo:ro
+
+volumes:
+  demo-data:
